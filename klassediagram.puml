@@ -1,0 +1,35 @@
+@startuml
+'https://plantuml.com/sequence-diagram
+
+class Supermarked {
+- collection<Vare> varer
+
++ opretVarer()
+}
+class Vare {
+- int id
+- String name
+- LocalDate priceDate
+- double price
+- boolean isBudgetBrand
+- int quantity
+- String unit
+- boolean isWeighted
+- boolean isBio
+- boolean isAvailable
+
++ Vare()
+}
+class Kasseapperat {
++ start()
++ calculateTotal()
++ printReceipt()
+}
+class FileIO {
+readFile()
+}
+
+Supermarked *-- Vare
+Supermarked *-- Kasseapperat
+Supermarked -- FileIO
+@enduml
